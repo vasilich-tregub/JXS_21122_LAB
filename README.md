@@ -1,4 +1,16 @@
-# JXS_21122_LAB
+# SMPTE ST 2110 and JXS_21122 LAB
+
+## NEW: EXPERIMENTS WITH SENDING/RECEIVING RTP9134 STREAMS USING FFMPEG TOOL
+
+The following in series will be the tests on supporting SMPTE ST 2110 for 
+the broadcast industry where the SDI-to-IP transition is in progress, in 
+the spirit of work done in https://github.com/cbcrc/FFmpeg . The cited 
+repo's primary goal is to decode a large format uncompressed video signal 
+(SMPTE ST 2110-20); we're going to move further and embrace JPEG-XS 
+compressed video signal, SMPTE ST 2110-22. See the first effort in folder
+[RTP9134_streaming](RTP9134_streaming/README.md).
+
+## JPEG XS CODERS
 
 The code samples in subfolders can be used to help the reader understand the working 
 of the JPEG XS reference codec. Some use the static library build with the reference 
