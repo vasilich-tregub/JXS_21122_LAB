@@ -176,8 +176,17 @@ pkg-config is already installed (with pacboy -S toolchain:u), so you can verify
 `pkg-config --libs SvtAv1Enc`.
 
 ### 2 Checkout to branch7.1 and apply patch
-Exactly as in the subsection __6. Checkout to branch 6.1 or 7.0 or 7.1 and apply patches__ 
-of the __Linux(WSL2) ffmpeg plugin__ section of this document.
+
+```
+  cd $HOME/ffmpeg
+  git checkout release/7.1
+```
+```
+  git apply <jpeg-xs-repo>/ffmpeg-plugin/enable-libsvtjpegxs.patch
+```
+When using `enable-libsvtjpegxs.patch`, you should not copy `libsvtjpegxs(dec,enc).c` 
+files to `libavcodec/` manually. These files are included with the patch.
+
 ### 3 FFmpeg configure
 
 ```

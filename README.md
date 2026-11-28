@@ -7,8 +7,15 @@ the broadcast industry where the SDI-to-IP transition is in progress, in
 the spirit of work done in https://github.com/cbcrc/FFmpeg . The cited 
 repo's primary goal is to decode a large format uncompressed video signal 
 (SMPTE ST 2110-20); we're going to move further and embrace JPEG-XS 
-compressed video signal, SMPTE ST 2110-22. See the first effort in folder
-[RTP9134_streaming](RTP9134_streaming/README.md).
+compressed video signal, SMPTE ST 2110-22. 
+
+See the first effort in folder [RTP9134_streaming](RTP9134_streaming/README.md). 
+The straightforward attempt to generate an RTP9134 stream with 
+`$ ffmpeg -re -i input_jxs_.mkv -an -f rtp rtp://localhost:5000` is 
+defeated by shadow transcoding, and it seems there is no easy way to resolve 
+this with FFmpeg's command line option settings, see details in 
+[RTP9134_streaming](RTP9134_streaming/README.md). Still, the diagnostic 
+is clear and reveals possible directions of tackling this problem!
 
 ## JPEG XS CODERS
 
