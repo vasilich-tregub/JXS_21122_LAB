@@ -77,26 +77,26 @@ DO_NOT_WRITE_JXS_SEQUENCE_OUTPUT_FILES macro is defined.
 
 Encoding to JXS sequence without TDC markers:
 
-> \> JXS_SequenceEncoder.exe -c rate=4 -f 1 -n 90 sintelppm/sintel%04d.ppm sintel-no-tdc/sintel%04d.jxc
+> \> JXS_SequenceEncoder.exe -f 1 -n 90 sintelppm/sintel%04d.ppm sintel-no-tdc/sintel%04d.jxc
 
 > [image_open] Using ppm lib to parse input file <br/>
 [image_open] Image: 720x306 with bitdepth=8<br/>
-72 70 72 70 70 70 71 71 70 72 70 69 70 72 70 70 71 71 71 71 71 70 70 70 70 70 70 70 70 69 70 70 71 
-70 70 70 70 71 70 69 70 70 69 73 70 70 72 70 70 70 70 69 70 70 72 70 70 70 71 70 70 70 69 70 69 70 
-69 71 69 69 69 67 69 67 68 67 68 69 67 67 67 68 67 68 68 68 67 68 69 69 (milliseconds)
+68 67 68 68 67 69 68 67 68 70 68 69 74 77 68 68 68 79 68 68 68 68 78 68 67 68 70 77 67 67 67 66 79 
+68 67 66 67 68 71 66 67 66 66 76 66 65 64 66 77 66 65 66 73 67 66 66 66 67 69 66 65 66 66 66 77 67 
+66 66 66 77 65 65 66 64 70 65 66 66 65 68 69 65 66 66 67 77 67 66 67 65 (milliseconds)
 
 Encoding to JXS sequence with TDC markers:
 
-> \> JXS_SequenceEncoder.exe -c p=tdc -c rate=4 -f 1 -n 90 sintelppm/sintel%04d.ppm sintel/sintel%04d.jxc
+> \> JXS_SequenceEncoder.exe -c p=tdc -f 1 -n 90 sintelppm/sintel%04d.ppm sinteltdc/sintel%04d.jxc
 
 > [image_open] Using ppm lib to parse input file <br/>
 [image_open] Image: 720x306 with bitdepth=8<br/>
-159 195 215 223 216 216 219 214 215 219 219 221 218 221 222 220 232 220 219 221 222 217 220 218 217 
-220 177 180 174 169 174 173 174 169 171 172 180 172 167 177 175 164 175 181 178 183 180 180 173 178 
-170 178 169 177 176 180 183 175 189 179 177 187 178 192 182 183 184 179 174 154 172 178 214 220 225 
-231 233 238 239 250 245 246 249 247 245 246 244 246 240 242 (milliseconds)
+144 181 188 199 208 232 209 219 212 214 214 214 217 214 307 222 231 221 222 217 220 215 290 211 217 
+210 165 171 171 163 148 217 166 163 175 158 173 162 155 168 158 161 216 164 174 159 168 176 165 167 
+169 170 233 179 180 170 178 182 174 168 163 164 225 163 161 164 163 185 161 164 177 175 234 176 167 
+180 173 192 179 183 187 188 265 199 213 217 227 215 225 223 (milliseconds)
 
-sintel%04d.ppm file size is 646K, sintel%04d.jxc file size is 108K: equal file sizes throughout the 
+sintel%04d.ppm file size is 646K, sintel%04d.jxc file size is 81K: equal file sizes throughout the 
 corresponding sequences, both with and without TDC markers.
 
 Decoding from JXS sequence without TDC markers:
@@ -119,20 +119,23 @@ Sampling: 1x1/1x1/1x1 <br/>
 21 21 20 21 21 21 20 21 21 20 21 20 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 
 21 22 21 21 23 23 22 22 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 (milliseconds)
 
-I failed to test encoding with the TDCMLS444.12 profile:
+Encoding with the TDCMLS444.12 profile:
 
-> \> JXS_SequenceEncoder.exe -c p=tdcmls444.12 -f 1 -n 90 sintelppm/sintel%04d.ppm sintel/sintel%04d.jxc
+> \> JXS_SequenceEncoder.exe -c p=tdcmls -c bw=8 -f 1 -n 90 sintelppm/sintel%04d.ppm sinteltdcmls/sintel%04d.jxc
 
 > [image_open] Using ppm lib to parse input file <br/>
 [image_open] Image: 720x306 with bitdepth=8 <br/>
-RATE Error: unable to reach precinct budget=8600 (min_possible=112624) <br/>
-Unable to make the rate allocation on the precinct <br/>
-Unable to encode image sintelppm/sintel0001.ppm
+192 212 222 229 234 250 245 246 254 245 257 247 261 251 260 260 253 261 252 262 251 262 265 254 264 
+253 250 226 216 201 212 199 213 200 214 201 200 205 204 215 201 213 201 215 201 211 202 212 202 203 
+220 203 215 204 215 207 216 204 215 205 217 205 219 205 218 204 204 215 203 196 205 228 219 231 222 
+233 227 235 227 241 233 246 232 257 249 232 256 235 243 235 (milliseconds)
 
-As MLS encoding is lossless, it is not obvious what parameters (and therefore command line options) 
-might be used to satisfy budget appetite (if the configuration is responsible for this failure).
+sintel%04d.jxc file size is 81K.
 
-Still, the sequence can be successfully encoded with MLS.12 profile (no tdc, of course):
+Although the encoded file's header declares that the file is encoded the tdcmls profile, it seems that 
+encoding with either tdc or tdcmls profiles gives similar streams.
+
+Encoding with MLS.12 profile (no tdc):
 
 > \> JXS_SequenceEncoder.exe -c p=MLS.12 -f 1 -n 90 sintelppm/sintel%04d.ppm sintel-mls/sintel%04d.jxc
 

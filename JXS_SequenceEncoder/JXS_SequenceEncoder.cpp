@@ -18,7 +18,7 @@ extern "C" {
 #pragma comment(lib, "jxs_utils.lib")
 #endif // DEBUG
 
-#define DO_NOT_WRITE_JXS_SEQUENCE_OUTPUT_FILES
+//#define DO_NOT_WRITE_JXS_SEQUENCE_OUTPUT_FILES
 
 int main(int argc, char** argv)
 {
